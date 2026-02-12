@@ -1,0 +1,258 @@
+main {
+  background-color: #e6acc7;
+  padding: 40px 20px;
+  font-family: "Microsoft JhengHei", sans-serif;
+}
+
+.contact-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 處理兩欄排版 */
+.form-row {
+  display: flex;
+  gap: 30px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* 標籤樣式 */
+label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.required {
+  color: #e74c3c;
+  margin-right: 5px;
+}
+
+/* 性別單選框 */
+.radio-group {
+  display: inline-flex;
+  gap: 15px;
+  margin-bottom: 8px;
+  margin-left: 10px;
+  font-weight: normal;
+}
+
+/* 輸入框樣式 */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #87cefa;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* 按鈕樣式 */
+.button-container {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  background-color: #000000; /* 淺藍色 */
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #70b8e0;
+}
+
+/* ==================== RWD 響應式設計 ==================== */
+
+/* 平板尺寸 (768px ~ 1024px) */
+@media (max-width: 1024px) {
+  main {
+    padding: 35px 18px;
+  }
+
+  .contact-section {
+    max-width: 850px;
+  }
+
+  .form-row {
+    gap: 25px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    padding: 11px 14px;
+    font-size: 13.5px;
+  }
+
+  .submit-btn {
+    padding: 14px 38px;
+    font-size: 15px;
+  }
+}
+
+/* 小平板和大手機 (600px ~ 768px) */
+@media (max-width: 768px) {
+  main {
+    padding: 30px 15px;
+  }
+
+  .contact-section {
+    max-width: 100%;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-form {
+    gap: 18px;
+  }
+
+  label {
+    font-size: 0.95em;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  .submit-btn {
+    padding: 13px 35px;
+    font-size: 15px;
+  }
+
+  .button-container {
+    justify-content: center;
+  }
+}
+
+/* 手機尺寸 (480px 以下) */
+@media (max-width: 480px) {
+  main {
+    padding: 25px 12px;
+  }
+
+  .contact-form {
+    gap: 15px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  label {
+    font-size: 0.9em;
+    margin-bottom: 6px;
+  }
+
+  .radio-group {
+    gap: 12px;
+    margin-left: 5px;
+    font-size: 0.9em;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    border-radius: 6px;
+  }
+
+  textarea {
+    rows: 6;
+  }
+
+  .submit-btn {
+    padding: 12px 30px;
+    font-size: 14px;
+    border-radius: 40px;
+  }
+
+  .button-container {
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
+/* 極小手機 (360px 以下) */
+@media (max-width: 360px) {
+  main {
+    padding: 20px 10px;
+  }
+
+  .contact-form {
+    gap: 12px;
+  }
+
+  label {
+    font-size: 0.85em;
+  }
+
+  .radio-group {
+    gap: 10px;
+    font-size: 0.85em;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .submit-btn {
+    padding: 11px 28px;
+    font-size: 13px;
+    gap: 8px;
+  }
+}

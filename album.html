@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="album.css">
+    <style>
+        h2{color: #035d7b;}
+    </style>
+
+</head>
+
+<body>
+   <header>
+      <h1 style= "color:#ffffff;" ><a href="index.html">處二孝 李盈嘉</a></h1>
+    <nav>
+        <ul>
+
+           <li><a href="about.html">關於我</a></li>
+            <li><a href="like.html">我的興趣</a></li>
+            <li><a href="skill.html">我的專長</a></li>
+            <li><a href="album.html">我的相簿</a></li>
+            <li><a href="contact.html">聯絡我</a></li>
+
+        </ul>
+    </nav>
+   </header> 
+
+<div id="box1">
+        <aside>
+            <div id="photo">
+                <img src="image/圖片.jpg"alt="">
+            </div>
+            <p><b>姓名：</b>酢乙女愛（小愛）</p>
+            <p>酢乙女財團千金大小姐</p><br>
+            <p>有教養、聰明、懂得禮儀，舉止像個小大人</p>
+            <p><b>能力：</b>鈔能力</p>
+            <p id="a_text">經常上很多課外活動。平常由保鑣黑磯負責接送和保護。最鍾情於小新, 永遠稱呼小新為「小新少爺」</p>
+        </aside>
+
+        <main>
+            <section class="gallery-header">
+                <h2>我的相簿</h2>
+                <p>探索我們精選的視覺饗宴。</p>
+            </section>
+       
+            <section class="image-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="image/001.jpg" alt="午後談心" data-full="image/001.jpg">
+                        <div class="caption">午後談心</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="image/002.jpg" alt="野原一家" data-full="image/002.jpg">
+                        <div class="caption">野原一家</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="image/003.png" alt="小新剛出生" data-full="image/003.png">
+                        <div class="caption">小新剛出生 <br><br>美冴懷孕後，開始出現孕婦各種反應：想吃奇怪東西、情緒化，脾氣比平常暴躁。
+廣志知道消息後，既開心又緊張，一邊上班、一邊幫忙準備嬰兒用品，像奶瓶、衣服和嬰兒床。
+胎動開始出現時，廣志第一次感受到小新的動作，既驚訝又緊張。 <br><br>
+                           美冴在產房痛得大喊，廣志在旁邊緊張到說不出話，差點被護士訓斥。
+護士指導美冴用力時，廣志又想幫忙、又怕出事，手忙腳亂的樣子十分搞笑。
+小新出生瞬間，哭聲宏亮、眼神靈活、頭上濃眉毛超明顯，精力旺盛。
+廣志第一次抱小新時緊張到發抖，差點手滑掉，護士不停提醒他「小心抱」。
+美冴累得滿臉汗水，但看著小新，眼神滿是母愛。
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="image/004.png" alt="蠟筆小新電影：新婚旅行風暴～失蹤的廣志～" data-full="image/004.png">
+                        <div class="caption">蠟筆小新電影：新婚旅行風暴～失蹤的廣志～
+                    </div>
+                    <div class="gallery-item">
+                        <img src="image/005.jpg" alt="治癒爸爸" data-full="image/005.jpg">
+                        <div class="caption">治癒爸爸</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="image/006.jpg" alt="更新自己" data-full="image/006.jpg">
+                        <div class="caption">更新自己</div>
+                    </div>
+                    </div>
+            </section>
+       
+            <div id="lightbox" class="lightbox">
+                <span class="close-btn">&times;</span>
+                <img class="lightbox-content" id="lightbox-img" src="" alt="">
+                <div id="lightbox-caption" class="lightbox-caption"></div>
+            </div>
+        </main>
+       
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const galleryItems = document.querySelectorAll('.gallery-item img');
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                const lightboxCaption = document.getElementById('lightbox-caption');
+                const closeBtn = document.querySelector('.close-btn');
+       
+                galleryItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        lightbox.style.display = 'flex';
+                        lightboxImg.src = item.dataset.full; // 使用 data-full 屬性獲取大圖連結
+                        lightboxCaption.innerHTML = item.alt;
+                    });
+                });
+       
+                closeBtn.addEventListener('click', () => {
+                    lightbox.style.display = 'none';
+                });
+       
+                // 點擊燈箱外部區域也關閉
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        lightbox.style.display = 'none';
+                    }
+                });
+       
+                // 鍵盤 ESC 關閉燈箱
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+                        lightbox.style.display = 'none';
+                    }
+                });
+            });
+        </script>
+
+
+
+
+</div>
+   <footer>Copyright ©我是李盈嘉 All Rights Reserved. Designed By 李盈嘉</footer>
+</body>
+</html>
+
